@@ -1,0 +1,51 @@
+  #### Business scenario
+
+      Separate application and database workloads.
+      Centralise internet-bound traffic through Azure Firewall.
+      Prevent unauthorised access between subnets.
+      Allow IT administrators to manage workloads securely.
+      Monitor and troubleshoot network traffic.
+      Prepare the architecture for future VPN connectivity to an on-premises data centre.
+
+
+      Network topology
+      IT MANAGEMENT – HUB VNet
+      10.0.0.0/16
+Central network and security services
+
+      Management subnet – 10.0.1.0/24
+      IT administrator VM (Jumpbox)
+
+      AzureFirewallSubnet – 10.0.2.0/26
+      Azure Firewall
+
+VNet peering and controlled routing
+
+      APPLICATION – SPOKE 1
+      10.1.0.0/16
+      Web subnet
+      10.1.1.0/24
+      
+      Application VM
+
+
+      DATABASE – SPOKE 2
+      10.2.0.0/16
+      Data subnet
+      10.2.1.0/24
+      
+      Database VM
+
+
+
+
+
+
+
+
+
+
+
+
+
+      
