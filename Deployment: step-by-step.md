@@ -252,6 +252,141 @@ Associated VNet	                  VNET-DB
 Associated subnet	                  SN-DATA
 
 
+## 6. DEPLOY VIRTUAL MACHINES
+
+---We need three VMs to demonstrate the network architecture:
+
+VM	        VNet	Subnet	Public IP
+VM-JUMPBOX	 VNET-HUB	SN-MGMT	Yes
+VM-APP01	 VNET-APP	SN-APP	No
+VM-DB01	 VNET-DB	SN-DATA	No
+
+**The jumpbox will be your administrative entry point. The other two VMs will have private IP addresses only.
+
+      A. Deploy VM-JUMPBOX
+Search for Virtual machines.
+Select Create → Azure virtual machine.
+
+Under Basics:
+Setting	                                    Value
+Resource group	                              RG-Azure-Network-Lab
+VM name	                                    VM-JUMPBOX
+Region	                                    East US
+Image	                                          Ubuntu Server LTS
+Size	                                          Smallest suitable burstable size
+Authentication	                              SSH public key
+Username	                                    azureadmin
+Generate or provide an SSH key pair.
+Under Networking:
+   
+Setting	                                    Value
+VNet	                                          VNET-HUB
+Subnet	                                    SN-MGMT
+Public IP	                                    Create new
+NSG	                                          Use NSG-MGMT
+
+Review and create.
+---->Record the VM's public and private IP addresses.
+   
+            B. Deploy VM-APP01
+   
+Repeat the VM creation process.
+
+Setting	                                    Value
+Resource group	                              RG-Azure-Network-Lab
+VM name	                                    VM-APP01
+Image	                                          Ubuntu Server LTS
+Authentication	                              SSH public key
+VNet	                                          VNET-APP
+Subnet	                                    SN-APP
+Public IP	                                    None
+NSG	                                          NSG-APP
+
+Use the same SSH public key as your jumpbox, so you can administer the spoke VMs from the jumpbox. Keep your private key secure.
+
+
+      C. Deploy VM-DB01
+      
+Repeat again.
+Setting	                                                Value
+Resource group	                                          RG-Azure-Network-Lab
+VM name	                                                VM-DB01
+Image	                                                      Ubuntu Server LTS
+Authentication	                                          SSH public key
+VNet	                                                      VNET-DB
+Subnet	                                                SN-DATA
+Public IP	                                                None
+NSG	                                                      NSG-DB
+
+Record the private IP addresses of both spoke VMs.
+
+----->Checkpoint 2
+You should now have three VMs, with only the jumpbox exposed through a public IP.
+
+
+## 6. CONFIGURE AZURE FIREWALL RULES
+At this stage, your firewall exists and your route tables direct spoke traffic through it. However, traffic will not be allowed unless you configure appropriate rules.
+
+Open:
+Azure Portal → FW-POLICY-HUB → Settings → Rules → Network rules → Add a rule collection.
+
+      A. Create the SSH management rule
+      
+Setting	                                          Value
+Collection name	                                    ALLOW-MGMT-SSH
+Priority	                                          200
+Action	                                          Allow
+
+
+Add a rule:
+
+Field	                                                Value
+Rule name	                                          ALLOW-JUMPBOX-SSH
+Source	                                          10.0.1.0/24
+Protocol	                                          TCP
+Destination	                                          10.1.1.0/24 and 10.2.1.0/24
+Destination ports                                    	22
+
+This permits your jumpbox to connect to the application and database VMs.
+
+      B. Create the application-to-database rule
+      
+Add another network rule collection.
+
+Setting	                              Value
+Collection name	                        ALLOW-APP-DB
+Priority	                              210
+Action	                              Allow
+
+Add this rule:
+
+Field                                    	Value
+Rule name	                              ALLOW-MYSQL
+Source	                              10.1.1.0/24
+Protocol	                              TCP
+Destination	                              10.2.1.0/24
+Destination port	                        3306
+
+This simulates a real application server accessing a database server.
+
+      C. Create an outbound internet application rule
+      
+Navigate to:
+
+--Firewall Policy → Rules → Application rules → Add a rule collection.
+
+Configure:
+
+Setting	                        Value
+Collection name	                  ALLOW-APP-WEB
+Priority	                        200
+Action	                        Allow
+Rule name	                        ALLOW-MICROSOFT-WEB
+Source	                        10.1.1.0/24
+Protocol	                        HTTPS:443
+Destination type	                  FQDN
+Destination	                        www.microsoft.com
+
 
 
 
