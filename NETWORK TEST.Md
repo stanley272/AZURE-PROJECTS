@@ -20,6 +20,7 @@
 
 ## 4. TEST OUTBOUND INTERNET FILTERING
 ---->From VM-APP01, run
+
     curl -I https://www.microsoft.com
 
 
