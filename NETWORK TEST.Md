@@ -8,7 +8,8 @@
     ssh azureadmin@DB_PRIVATE_IP
 
 ----->On the database VM, run this simple TCP listener
-    python3 -c 'import socket; s=socket.socket(); s.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1); s.bind(("0.0.0.0",3306)); s.listen(); print("Database test listener running"); c,a=s.accept(); print("Connection from",a); c.close()' 
+
+    python3 -c 'import socket; s=socket.socket(); s.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1); s.bind(("0.0.0.0",3306)); s.listen(); print("Database test listener running"); c,a=s.accept();     print("Connection from",a); c.close()' 
 
 
 ---Now connect to the application VM from another jumpbox session
