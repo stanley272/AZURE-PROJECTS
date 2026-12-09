@@ -12,6 +12,7 @@ You should also configure diagnostic logging.
 
 
 KQL query:
+
     AZFWNetworkRule
     | where TimeGenerated > ago(1h)
     | project TimeGenerated,
