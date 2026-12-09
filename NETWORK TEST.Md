@@ -1,5 +1,5 @@
 ## 1. CONNECT TO JUMPBOX
-ssh -i "C:\path\to\your-private-key.pem" azureadmin@JUMPBOX_PUBLIC_IP
+    ssh -i "C:\path\to\your-private-key.pem" azureadmin@JUMPBOX_PUBLIC_IP
 
 ## 2. CONNECT FROM JUMPBOX TO APPLICATION VM
     ssh azureadmin@APP_PRIVATE_IP
