@@ -19,9 +19,9 @@ HUB VNET
 IP addresses
 - Address space: 10.0.0.0/16
   
-            Subnet	                 Address range
-            SN-MGMT	                 10.0.1.0/24
-            AzureFirewallSubnet	     10.0.2.0/26
+      Subnet	                 Address range
+      SN-MGMT	                 10.0.1.0/24
+      AzureFirewallSubnet	     10.0.2.0/26
 
 Important:
 - The firewall subnet name must be exactly AzureFirewallSubnet.
