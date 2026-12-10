@@ -8,12 +8,13 @@
       Connectivity and security testing
 
 ## 1. VIRTUAL NETWORKS CONFIGS
-      HUB VNET
-Basics
-Setting	        Value
-Resource group	  RG-Azure-Network-Lab
-Name	              VNET-HUB
-Region	        East US
+HUB VNET
+
+      Basics
+      Setting	        Value
+      Resource group	  RG-Azure-Network-Lab
+      Name	              VNET-HUB
+      Region	        East US
 
 IP addresses
 - Address space: 10.0.0.0/16
@@ -110,13 +111,13 @@ Allow virtual network access	        Enabled
 Allow forwarded traffic	              Enabled
 Allow gateway transit	              Disabled
 
-----Under the remote peering settings, configure:
+---->Under the remote peering settings, configure:
 
-Setting	                        Value
-Remote peering name	            APP-TO-HUB
-Allow virtual network access	      Enabled
-Allow forwarded traffic	            Enabled
-Use remote gateways	            Disabled
+      Setting	                        Value
+      Remote peering name	            APP-TO-HUB
+      Allow virtual network access	      Enabled
+      Allow forwarded traffic	            Enabled
+      Use remote gateways	            Disabled
 
 Select Add.
 
