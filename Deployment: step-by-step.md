@@ -10,11 +10,11 @@
 ## 1. VIRTUAL NETWORKS CONFIGS
 HUB VNET
 
-      Basics
-      Setting	        Value
-      Resource group	  RG-Azure-Network-Lab
-      Name	              VNET-HUB
-      Region	        East US
+.Basics
+.Setting	        Value
+.Resource group	  RG-Azure-Network-Lab
+.Name	              VNET-HUB
+.Region	        East US
 
 IP addresses
 - Address space: 10.0.0.0/16
